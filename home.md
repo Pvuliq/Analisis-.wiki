@@ -1,3 +1,7 @@
 # Wiki Grupo 2
 
 Los elementos trabajados son los siguientes:
+1. [Objetivos y Criterios de éxito](objetivos-y-criterios-de-exito)
+2. [Actores relevantes y Diagrama de contexto](actores-relevantes-y-diagrama-de-contexto)
+3. [Modelo de dominio](modelo-de-dominio)
+4. [Evidencia proyecto base](evidencia-proyecto-base)
