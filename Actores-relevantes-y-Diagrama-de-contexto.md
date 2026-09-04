@@ -14,3 +14,7 @@
 
 * **Secretaria**: Personal administrativo que tiene información sobre estudiantes, profesores asignados y estados de las memorias dentro del sistema.
   * **Sustento**: Encargada del soporte documental, consulta de avance y gestión operativa de los registros académicos.
+
+
+## Diagrama de Contexto 
+![diagrama_de_contexto](uploads/99339cd2602aacfb69039ee9453ceb82/diagrama_de_contexto.png)
