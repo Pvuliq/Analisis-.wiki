@@ -1,5 +1,3 @@
-# Actores Relevantes y Diagrama de Contexto
-
 ## Listado de Actores Relevantes
 
 * **Pre-memorista / Memorista**: Estudiante que cursa TT1 / TT2. Interactúa con el sistema registrando la ficha de propuesta de tema (con objetivos y formulación del problema), firmando el compromiso ético, subiendo avances y entregando el informe final de memoria.
