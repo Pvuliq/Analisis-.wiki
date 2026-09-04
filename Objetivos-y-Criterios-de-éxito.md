@@ -1,5 +1,3 @@
-# Objetivos y Criterios de Éxito
-
 ## 1. Objetivos del Producto
 
 ### Objetivo 1: Centralizar las entregas y revisiones
