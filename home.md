@@ -7,4 +7,8 @@
 4. [Evidencia proyecto base](evidencia-proyecto-base)
 
 ## Hito 2 - Historias de usuario y priorización
-5.
+5. [Roles de usuario](roles-de-usuario)
+6. [Funcionalidades principales](funcionalidades-principales)
+7. [Historias de usuario](historias-de-usuario)
+8. [Priorización: matriz valor/esfuerzo y mapa de historias](priorizacion)
+9. [Diagramas de comportamiento](diagramas-de-comportamiento)
