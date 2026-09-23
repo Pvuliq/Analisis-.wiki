@@ -12,9 +12,9 @@
 * **Correferente**: Segundo docente evaluador asignado en la etapa final. Interactúa con el sistema revisando el informe final de memoria y registrando su evaluación de cara a la defensa de título.
   * **Sustento**: Actor docente convocado al cierre del proceso para evaluar el documento escrito y conformar la comisión de examen.
 
-* **Secretaria**: Personal administrativo que tiene información sobre estudiantes, profesores asignados y estados de las memorias dentro del sistema.
+* **Secretaria**: Personal administrativo que tiene información sobre estudiantes, profesores asignados, estados de las memorias dentro del sistema, y organiza las salas para las defensas de título.
   * **Sustento**: Encargada del soporte documental, consulta de avance y gestión operativa de los registros académicos.
 
 
 ## Diagrama de Contexto 
-![diagrama_de_contexto](uploads/99339cd2602aacfb69039ee9453ceb82/diagrama_de_contexto.png)
+![Diagrama_de_Contexto](uploads/941053e6ad88c2c6033ddfe4ded75511/Diagrama_de_Contexto.png)
