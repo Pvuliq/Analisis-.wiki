@@ -9,16 +9,21 @@
 ### Detalle y Justificación de Roles
 
 **Prememorista / Memorista**
+
 El Prememorista/Memorista necesita poder gestionar su memoria, en caso de no poder hacerlo esto entorpecería su proceso de titulación y nuestro sistema no tendría ningún fin.
 
 **Profesor Guía**
+
 El Profesor Guía necesita poder evaluar cada entrega de las memorias, en caso de no poder hacerlo el memorista no podría seguir progresando con su titulación.
 
 **Jefe De Carrera**
+
 El Jefe De Carrera necesita poder visualizar el estado de la memoria y supervisar el inicio y finalización de los procesos, en caso de no poder hacerlo el memorista se podría atrasar con las fechas de inicio y finalización de procesos.
 
 **Correferente**
+
 El Correferente necesita poder revisar el informe final de la memoria y registrar su evaluación, en caso de no poder hacerlo el memorista no podría rendir su defensa de titulo sin la revisión final de su informe.
 
 **Secretaria**
+
 La Secretaria necesita poder tener acceso a la información sobre estudiantes, profesores asignados y estados de las memorias, en caso de no poder hacerlo no habría quien gestione esta información además de no poder realizar la asignación de salas para las respectivas defensas.
