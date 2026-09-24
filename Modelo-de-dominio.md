@@ -1,5 +1,4 @@
 
 ## Diagrama del Modelo de Dominio
 
-
-![Modelo_de_dominio](uploads/0a6c6486e8914707afc16d69715dbed0/Modelo_de_dominio.png)
+![Modelo_De_Dominio](uploads/8befa6612b567e13a148da37d639b917/Modelo_De_Dominio.jpeg)
