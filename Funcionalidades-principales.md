@@ -1,5 +1,5 @@
 # Funcionalidades principales
-
+```text
 F-01 Gestión de avances y entregas
 ├── HU-01 Entregar una nueva versión de avance de mi documento [rol: Prememorista / Memorista]
 ├── HU-02 Registrar mis observaciones y correcciones sobre el avance entregado [rol: Profesor Guía]
@@ -13,7 +13,7 @@ F-02 Supervisión y seguimiento de memoristas
 F-03 Autorización de defensa
 ├── HU-07 Entregar el visto bueno formal para la defensa [rol: Profesor Guía]
 └── HU-08 Entregar mi evaluación del informe final [rol: Correferente]
-
+```
 ---
 
 ## F-01 Gestión de avances y entregas
