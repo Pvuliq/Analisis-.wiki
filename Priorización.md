@@ -24,3 +24,9 @@
 | HU-06 | F-02 | Secretaria | Bajo | Bajo | 3 | Consulta de datos para la logística externa de salas. Es una lectura directa de bajo esfuerzo. |
 | HU-07 | F-03 | Profesor Guía | Alto | Bajo | 1 | Habilita el paso a la defensa mediante una validación y cambio de estado puntual en el sistema. |
 | HU-08 | F-03 | Correferente | Alto | Alto | 2 | Formaliza la evaluación técnica obligatoria del informe final con registro de notas y observaciones previas al examen oral. |
+
+## 4. Mapa de historias de usuario
+
+![Mapa_de_historias_V1](uploads/619e1b6d6904bfde18b0f18678cf81de/Mapa_de_historias_V1.png)
+
+## 5. Justificaciones
