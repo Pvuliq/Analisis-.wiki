@@ -43,7 +43,7 @@ link: https://miro.com/app/board/uXjVHhnuNwk=/?share_link_id=155969862679
 * **HU-07: Entregar visto bueno formal para la defensa (Funcionalidad: F-03 | Rol: Profesor Guía):**  
   Se ubica en el Cuadrante 1 (Hacer primero) por presentar un alto valor reglamentario asociado a un esfuerzo técnico bajo. Se seleccionó para incorporar tempranamente el hito de término del ciclo de desarrollo, asegurando que el sistema controle las reglas que declaran a un memorista apto para rendir su examen. Con esta historia, el alcance seleccionado amplía su cobertura hacia una segunda capacidad de negocio (**F-03**) y materializa el **Objetivo de Producto 3**.
 
-### Justificación de Historias no Seleccionadas
+### Historias no Seleccionadas
 
 * **HU-03 (Conocer observaciones dadas por el profesor guía):**  
   A pesar de estar posicionada en el Cuadrante 1 (Hacer primero) por su bajo esfuerzo como consulta de lectura, quedó fuera de este primer corte debido a que depende de otras HU: resulta técnicamente inviable consultar observaciones o documentos retroalimentados si previamente no se han construido y estabilizado los módulos de entrega del estudiante (HU-01) y revisión del docente (HU-02). Será abordada inmediatamente en la siguiente iteración para cerrar el ciclo de visualización.
