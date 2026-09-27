@@ -10,7 +10,7 @@
 5. [Roles de usuario](roles-de-usuario)
 6. [Funcionalidades principales](funcionalidades-principales)
 7. [Historias de usuario](historias-de-usuario)
-8. [Priorización: matriz valor/esfuerzo y mapa de historias](priorizacion)
+8. [Priorización: matriz valor/esfuerzo y mapa de historias](priorización)
 9. [Diagramas de comportamiento](diagramas-de-comportamiento)
 
 ## Observaciones y cambios
