@@ -31,7 +31,7 @@ link: https://miro.com/app/board/uXjVHhnuNwk=/?share_link_id=155969862679
 
 ![Mapa_de_historias_V1](uploads/619e1b6d6904bfde18b0f18678cf81de/Mapa_de_historias_V1.png)
 
-link:
+link: https://miro.com/app/board/uXjVHhgUYiU=/?share_link_id=974868063281
 
 ## 5. Justificaciones
 
