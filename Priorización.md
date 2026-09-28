@@ -29,7 +29,7 @@ link: https://miro.com/app/board/uXjVHhnuNwk=/?share_link_id=155969862679
 
 ## 4. Mapa de historias de usuario
 
-![Mapa_de_historias_V1](uploads/619e1b6d6904bfde18b0f18678cf81de/Mapa_de_historias_V1.png)
+![Mapa_de_historias_V2](uploads/760ea039e0f1c6f5e0088e8f17d0fcbf/Mapa_de_historias_V2.png)
 
 link: https://miro.com/app/board/uXjVHhgUYiU=/?share_link_id=974868063281
 
