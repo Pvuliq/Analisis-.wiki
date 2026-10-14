@@ -10,7 +10,7 @@
 
 ## 2. Matriz de Valor vs Esfuerzo
 
-![Matriz_esfuerzo-valor](uploads/9444857f9951b5351c74b0c7bd3d1117/Matriz_esfuerzo-valor.png)
+![Matriz_esfuerzo-valor](uploads/022e5b3de76103829f8d3b962ada16fd/Matriz_esfuerzo-valor.png)
 
 link: https://miro.com/app/board/uXjVHhnuNwk=/?share_link_id=155969862679
 
@@ -26,10 +26,11 @@ link: https://miro.com/app/board/uXjVHhnuNwk=/?share_link_id=155969862679
 | HU-06 | F-02 | Secretaria | Bajo | Bajo | 3 | Consulta de datos para la logística externa de salas. Es una lectura directa de bajo esfuerzo. |
 | HU-07 | F-03 | Profesor Guía | Alto | Bajo | 1 | Habilita el paso a la defensa mediante una validación y cambio de estado puntual en el sistema. |
 | HU-08 | F-03 | Correferente | Alto | Alto | 2 | Formaliza la evaluación técnica obligatoria del informe final con registro de notas y observaciones previas al examen oral. |
+| HU-09 | F-01 | Prememorista / Memorista | Alto | Bajo | 1 | Formulario estructurado para registro de tema y alcance en base de datos. Esencial para iniciar el proceso formal antes de admitir entregas de avance. |
 
 ## 4. Mapa de historias de usuario
 
-![Mapa_de_historias_V2](uploads/760ea039e0f1c6f5e0088e8f17d0fcbf/Mapa_de_historias_V2.png)
+![Mapa_de_historias](uploads/20e90a8a7ac8359b565718e324324fce/Mapa_de_historias.png)
 
 link: https://miro.com/app/board/uXjVHhgUYiU=/?share_link_id=974868063281
 
