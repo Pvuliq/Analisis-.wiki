@@ -1,3 +1,5 @@
+## Hito 1
+
 A continuación se detallan las observaciones recibidas en la retroalimentación del Hito 1:
 
 | Qué se observó | Quién la emitió | Cómo se resolvió | Dónde quedó reflejado el cambio |
@@ -7,3 +9,7 @@ A continuación se detallan las observaciones recibidas en la retroalimentación
 | **Objetivos del proyecto:** Se confundieron los objetivos del proyecto de desarrollo con el cliente con los objetivos académicos semestrales del ramo. | Tutor | Se eliminaron los objetivos relacionados con las notas y entregas del ramo. Se reemplazaron por objetivos enfocados en la calidad de la entrega del software: asegurar que el sistema sea estable, sin bugs críticos, y que cumpla con el reglamento de titulación. | [Objetivos y Criterios de éxito](Objetivos-y-Criterios-de-éxito) |
 | **Diagrama de contexto e IA:** Se agregó a la IA como actor en el diagrama interactuando con el sistema, sin estar justificada su integración técnica ni listada dentro de los actores relevantes. | Tutor | Se eliminó la IA como actor del diagrama de contexto al tratarse de una herramienta de uso docente y no de un componente integrado al sistema. | [Actores relevantes y diagrama de contexto](actores-relevantes-y-diagrama-de-contexto) |
 | **Modelo de dominio (acoplamiento y enfoque de flujo):** El modelo se encuentra excesivamente acoplado (múltiples relaciones directas y transitivas que saturan el modelo) y está planteado como un modelo de flujos/procesos más que un modelo conceptual del dominio. | Tutor |Se reestructuró el modelo eliminando ciclos redundantes además de eliminarse las relaciones transitivas innecesarias. |[Modelo de dominio](modelo-de-dominio) |
+
+## Hito 2
+
+En la entrega del hito 2 no se encontraron observaciones para cambiar, por lo cual queda igual y se agrega solo lo pedido en el hito 3.
