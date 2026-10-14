@@ -13,6 +13,9 @@
 8. [Priorización: matriz valor/esfuerzo y mapa de historias](priorización)
 9. [Diagramas de comportamiento](diagramas-de-comportamiento)
 
+## Hito 3 - Prototipo y avance funcional
+10. [Prototipo](prototipo)
+
 ## Observaciones y cambios
 
-10. [Registro de observaciones](registro-de-observaciones)
+11. [Registro de observaciones](registro-de-observaciones)
