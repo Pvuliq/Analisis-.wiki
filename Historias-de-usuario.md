@@ -69,3 +69,14 @@
   1. Dado un estudiante en la etapa de "Apto para defensa", cuando el Correferente ingresa su evaluación, entonces el sistema la almacena vinculada al registro del estudiante.
   2. Dada la finalización del ingreso evaluativo del Correferente, cuando se procesa la información, entonces el sistema avisa al estudiante de la disponibilidad del nuevo documento de revisión.
   3. Dado que existe una evaluación de correferente ingresada, cuando el estudiante consulta sus revisiones, entonces el sistema despliega los comentarios completos y la calificación propuesta.
+
+### HU-09: Registrar propuesta inicial de tema de memoria
+- **Funcionalidad principal:** F-01 Gestión de avances y entregas.
+- **Descripción:** Como **Prememorista / Memorista**, quiero registrar la propuesta inicial de mi tema de memoria (indicando su origen y alcance) para que mi Profesor Guía pueda validarla formalmente antes de comenzar el desarrollo.
+- **Valor para el usuario/negocio:** Estandariza el inicio del proceso de titulación y asegura que el alumno y el profesor estén alineados sobre el contexto del proyecto (ej. si es feria de software o idea de un profesor) desde el primer día.
+- **Criterios de aceptación:**
+  1. Dado un estudiante habilitado para iniciar su memoria, cuando ingresa los datos de su propuesta de tema, entonces el sistema almacena la información en estado "Pendiente de validación".
+  2. Dado que se ha registrado una nueva propuesta, cuando el sistema procesa el ingreso, entonces notifica automáticamente al Profesor Guía asociado para su revisión.
+  3. Dada una propuesta en estado "Pendiente de validación", cuando el Profesor Guía emite su aprobación, entonces el sistema cambia el estado del estudiante habilitándolo para entregar avances del documento.
+- **De dónde surge:** Surge como un vacío detectado al revisar el flujo lógico inicial del sistema. Se identificó que, previo a la entrega del primer avance de documento (HU-01), es requisito normativo que el profesor valide la idea, el origen (feria de software, propuesta docente) y el alcance de la memoria.
+- **Lugar en la priorización:** Se ubica en el Cuadrante 1 (Alto Valor / Bajo Esfuerzo) de la matriz. Sin embargo, queda bajo la línea de corte actual, ya que el esfuerzo de desarrollo (código y prototipo) de este hito se centra en las 3 HU seleccionadas previamente en el Hito 2 (HU-01, HU-02 y HU-07), según lo exige la pauta.
