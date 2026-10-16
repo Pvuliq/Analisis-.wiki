@@ -15,7 +15,6 @@
 
 ## Hito 3 - Prototipo y avance funcional
 10. [Prototipo](prototipo)
-11. [Tabla de correspondencia](tabla-de-correspondencia)
 
 ## Observaciones y cambios
 
