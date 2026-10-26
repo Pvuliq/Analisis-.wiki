@@ -16,6 +16,9 @@
 ## Hito 3 - Prototipo y avance funcional
 10. [Prototipo](prototipo)
 
+## Hito 4 - Servicios
+11. [Servicios](servicios)
+
 ## Observaciones y cambios
 
-11. [Registro de observaciones](registro-de-observaciones)
+12. [Registro de observaciones](registro-de-observaciones)
