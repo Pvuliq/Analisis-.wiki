@@ -5,7 +5,7 @@
 | **S-01** | Subir versión de avance de memoria | `POST` | `/api/avances` | HU-01 | En desarollo |
 | **S-02** | Consultar entregas pendientes de revisión | `GET` | `/api/revisiones/pendientes` | HU-02 | En desarollo |
 | **S-03** | Registrar revisión y retroalimentación | `POST` | `/api/revisiones` | HU-02 | En desarollo |
-| **S-04** | Validar requisitos y emitir visto bueno para defensa | `PuT` | `/api/defensas/autorizar` | HU-07 | En desarollo |
+| **S-04** | Validar requisitos y emitir visto bueno para defensa | `PUT` | `/api/defensas/autorizar` | HU-07 | En desarollo |
 
 ## 2. Fichas Técnicas de Servicios
 
@@ -106,6 +106,43 @@
 * `403 Forbidden` El usuario no tiene rol de profesor guía para revisar el avance.
 * `404 Not Found` El avance (avanceId) no existe en el sistema.
 
+### S-04: Actualizar estado de habilitación para defensa
+
+- HU que soporta: HU-07 (Validación de checklist y emisión de visto bueno para defensa).
+- Método y ruta: `PUT /api/memorias/{id}/estado-defensa`
+- Propósito: Modificar y actualizar el estado de habilitación a defensa de un proyecto de memoria específico en el sistema, cambiando su condición de "No apto para defensa" a "Apto para defensa" tras verificar que cumple con todas las revisiones e hitos reglamentarios requeridos.
+- Roles autorizados: Profesor Guía.
+- Estado: En desarrollo.
+
+#### Parámetros de Entrada
+* **Parámetros de ruta (Path Parameters):**
+  * `id` (entero, obligatorio): Identificador numérico único de la memoria cuyo estado se actualiza.
+* **Cuerpo de la petición (application/json):**
+  * `profesorId` (entero, obligatorio): Identificador del docente evaluador responsable de la autorización.
+  * `estadoDefensa` (texto, obligatorio): Nuevo estado asignado a la memoria (`"Apto para defensa"`).
+  * `versionFinalAprobada` (booleano, obligatorio): Confirmación de que el informe final incorpora todas las correcciones solicitadas.
+  * `requisitosCompletados` (booleano, obligatorio): Declaración de cumplimiento de hitos y requisitos académicos.
+  * `confirmacionVistoBueno` (booleano, obligatorio): Aprobación formal explícita para habilitar el paso a la comisión examinadora.
+
+#### Salida Exitosa (HTTP 200 OK)
+```json
+{
+  "memoriaId": 80,
+  "estadoDefensa": "Apto para defensa",
+  "actualizadoPor": 501,
+  "vistoBuenoEmitido": true,
+  "fechaActualizacion": "2026-10-26T19:20:00Z",
+  "mensaje": "Estado de habilitación para defensa actualizado exitosamente a 'Apto para defensa'."
+}
+```
+
+#### Códigos de Respuesta
+- `200 OK`: La actualización se procesó exitosamente y la memoria quedó en estado "Apto para defensa".
+- `400 Bad Request`: Faltan campos obligatorios en el cuerpo JSON o el identificador en la ruta no corresponde a un valor numérico válido.
+- `401 Unauthorized`: El usuario no ha iniciado sesión o el token de acceso expiró.
+- `403 Forbidden`: El usuario autenticado no posee permisos de profesor guía sobre el proyecto de memoria indicado.
+- `404 Not Found`: No se encontró ningún registro de memoria con el identificador proporcionado en la ruta.
+- `422 Unprocessable Entity`: La solicitud no puede procesarse porque existen revisiones pendientes de resolver o el checklist no cumple las condiciones académicas mínimas para otorgar el visto bueno.
 
 
 ## 3. Diagramas de Secuencia
