@@ -86,7 +86,7 @@
 * `profesorId` (entero, obligatorio): Identifdicador del profesor que emite la revisión.
 * `observaciones` (texto, obligatorio):  Comentarios y correcciones para el memorista.
 
-#### Salida (201)
+#### Salida (201 Created)
 ```json
 [
   {
@@ -100,11 +100,11 @@
 ```
 
 #### Códigos de respuesta
-* `201` La revisión quedo registrada exitosamente.
-* `400` Falta un campo obligatorio o el formato es inválido.
-* `401` No hay sesión iniciada.
-* `403` El usuario no tiene rol de profesor guía para revisar el avance.
-* `404` El avance (avanceId) no existe en el sistema.
+* `201 Created` La revisión quedo registrada exitosamente.
+* `400 Bad Request` Falta un campo obligatorio o el formato es inválido.
+* `401 Unauthorized` No hay sesión iniciada.
+* `403 Forbidden` El usuario no tiene rol de profesor guía para revisar el avance.
+* `404 Not Found` El avance (avanceId) no existe en el sistema.
 
 
 
