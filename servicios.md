@@ -5,7 +5,7 @@
 | **S-01** | Subir versión de avance de memoria | `POST` | `/api/avances` | HU-01 | En desarollo |
 | **S-02** | Consultar entregas pendientes de revisión | `GET` | `/api/revisiones/pendientes` | HU-02 | En desarollo |
 | **S-03** | Registrar revisión y retroalimentación | `POST` | `/api/revisiones` | HU-02 | En desarollo |
-| **S-04** | Validar requisitos y emitir visto bueno para defensa | `POST` | `/api/defensas/autorizar` | HU-07 | En desarollo |
+| **S-04** | Validar requisitos y emitir visto bueno para defensa | `PuT` | `/api/defensas/autorizar` | HU-07 | En desarollo |
 
 ## 2. Fichas Técnicas de Servicios
 
@@ -15,7 +15,7 @@
 * Método y ruta: `POST /api/avances`
 * Propósito: Registrar formalmente una nueva entrega de memoria en el sistema, persistiendo los metadatos y el archivo adjunto en la base de datos `BD02_TRAMITACION`, actualizando el estado del proceso a "Esperando revisión" para habilitar su posterior evaluación por parte del profesor guía.
 * Roles autorizados: Prememorista / memorista.
-* Estado: En desarollo.
+* Estado: En desarrollo.
 
 #### Entrada
 * `estudianteId` (entero, obligatorio): Identificador numérico del estudiante que realiza la entrega.
