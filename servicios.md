@@ -110,6 +110,7 @@
 
 ## 3. Diagramas de Secuencia
 **HU-01**
+
 <img width="839" height="497" alt="Diagrama de secuencia HU-01 drawio (1)" src="https://github.com/user-attachments/assets/5845291c-17df-4b27-b3cd-ab12e895ef46" />
 **HU-02**
 <img width="1042" height="567" alt="Diagrama de secuencia HU-02 drawio" src="https://github.com/user-attachments/assets/b2eebb27-45cb-4baf-9af2-153aa85c6b8a" />
