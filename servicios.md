@@ -33,7 +33,8 @@
     "archivoUrl": "/archivos/avances/avance_memoria_v1.pdf",
     "estado": "Esperando revisión"
   }
-]```
+]
+```
 
 
 #### Códigos de Respuesta
