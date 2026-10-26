@@ -9,6 +9,38 @@
 
 ## 2. Fichas Técnicas de Servicios
 
+### S-01: Subir versión de avance de memoria
+
+* HU que soporta: HU-01 (Carga de informe de avance).
+* Método y ruta: `POST /api/avances`
+* Propósito: Registrar formalmente una nueva entrega de memoria en el sistema, persistiendo los metadatos y el archivo adjunto en la base de datos `BD02_TRAMITACION`, actualizando el estado del proceso a "Esperando revisión" para habilitar su posterior evaluación por parte del profesor guía.
+* Roles autorizados: Prememorista / memorista.
+* Estado: En desarollo.
+
+#### Entrada
+* `estudianteId` (entero, obligatorio): Identificador numérico del estudiante que realiza la entrega.
+* `archivoPdf` (binario/archivo, obligatorio): Documento formal de la memoria o avance en formato PDF.
+
+#### Salida (HTTP 201 Created)
+```json
+{
+  "avanceId": 101,
+  "estudianteId": 202173001,
+  "nombreArchivo": "avance_memoria_v1.pdf",
+  "tamanoBytes": 1542000,
+  "fechaEntrega": "2026-10-26T18:30:00Z",
+  "estado": "Esperando revisión",
+  "mensaje": "Avance registrado exitosamente."
+}
+```
+
+#### Códigos de Respuesta
+* `201 Created`: La entrega del avance fue recibida y almacenada satisfactoriamente en el sistema.
+* `400 Bad Request`: Faltan campos obligatorios en el formulario o el archivo cargado no corresponde a un formato PDF válido.
+* `401 Unauthorized`: El usuario no ha iniciado sesión o la sesión ha caducado.
+* `403 Forbidden`: El usuario autenticado no posee el rol de memorista asignado a la memoria que intenta actualizar.
+* `413 Payload Too Large`: El documento PDF excede el tamaño máximo permitido por el servidor.
+
 ### S-02: Consultar entregas pendientes de revisión
 
 * HU que soporta: HU-02 (Revisión de avance y retroalimentación).
