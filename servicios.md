@@ -21,7 +21,7 @@
 * `profesorId` (entero, obligatorio): Identificador único del profesor que consulta sus pendientes.
 * `limite` (entero, opcional): Número máximo de entregas a retornar.
 
-#### Salida Exitosa (HTTP 200 OK)
+#### Salida (HTTP 200 OK)
 ```json
 [
   {
@@ -34,6 +34,7 @@
     "estado": "Esperando revisión"
   }
 ]
+
 
 #### Códigos de Respuesta
 * `200 OK`: La consulta se realizó con éxito. El backend devuelve la lista en formato JSON con todas las entregas que están en estado "Esperando revisión". (Si el profesor no tiene ninguna memoria pendiente de revisar, devuelve una lista vacía `[]`, lo cual también cuenta como un `200 OK` exitoso).
