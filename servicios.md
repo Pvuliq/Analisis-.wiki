@@ -34,6 +34,7 @@
     "estado": "Esperando revisión"
   }
 ]
+
 #### Códigos de Respuesta
 * `200 OK`: La consulta se realizó con éxito. El backend devuelve la lista en formato JSON con todas las entregas que están en estado "Esperando revisión". (Si el profesor no tiene ninguna memoria pendiente de revisar, devuelve una lista vacía `[]`, lo cual también cuenta como un `200 OK` exitoso).
 * `400 Bad Request`: La solicitud viene mal formulada desde el frontend; por ejemplo, si no se envió el parámetro `profesorId` en la URL o si se mandó una letra en vez de un número (ejemplo: `/api/revisiones/pendientes?profesorId=abc`).
