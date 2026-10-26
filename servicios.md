@@ -67,12 +67,45 @@
   }
 ]
 ```
-
-
 #### Códigos de Respuesta
 * `200 OK`: La consulta se realizó con éxito. El backend devuelve la lista en formato JSON con todas las entregas que están en estado "Esperando revisión". (Si el profesor no tiene ninguna memoria pendiente de revisar, devuelve una lista vacía `[]`, lo cual también cuenta como un `200 OK` exitoso).
 * `400 Bad Request`: La solicitud viene mal formulada desde el frontend; por ejemplo, si no se envió el parámetro `profesorId` en la URL o si se mandó una letra en vez de un número (ejemplo: `/api/revisiones/pendientes?profesorId=abc`).
 * `401 Unauthorized`: El usuario no ha iniciado sesión en el sistema o su sesión caducó, por lo que la API no puede verificar quién está haciendo la consulta.
 * `403 Forbidden`: El usuario sí inició sesión, pero no tiene permisos de docente (por ejemplo, si un estudiante intenta entrar directamente a la URL para ver las revisiones asignadas a un profesor).
+
+
+### S-03: Registrar revisión y retroalimentacion
+* HU que soporta: HU-01 (Entregar nueva versiójn de avance del documento).
+* Método y ruta: POST /api/revisiones
+* Propósito: Guardar comentarios y revisiones realizados por el profesor guía al avance.
+* Roles autorizados: Profesor Guía.
+* Estado: En desarrollo
+
+#### Entrada
+* `avanceId` (entero, obligatorio): Identificador del avance a revisar.
+* `profesorId` (entero, obligatorio): Identifdicador del profesor que emite la revisión.
+* `observaciones` (texto, obligatorio):  Comentarios y correcciones para el memorista.
+
+#### Salida (201)
+```json
+[
+  {
+    "id": 201,
+    "avanceId": 103,
+    "profesorId": 12,
+    "observaciones": "Las correcciones del capítulo 2 están bien. Corregir el formato del diagrama en la sección 3.",
+    "fechaRegistro": "2026-10-26"
+  }
+]
+```
+
+#### Códigos de respuesta
+* `201` La revisión quedo registrada exitosamente.
+* `400` Falta un campo obligatorio o el formato es inválido.
+* `401` No hay sesión iniciada.
+* `403` El usuario no tiene rol de profesor guía para revisar el avance.
+* `404` El avance (avanceId) no existe en el sistema.
+
+
 
 ## 3. Diagramas de Secuencia
