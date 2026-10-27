@@ -7,6 +7,8 @@
 | **S-03** | Registrar revisión y retroalimentación | POST | `/api/revisiones` | HU-02 | En desarrollo |
 | **S-04** | Validar requisitos y emitir visto bueno para defensa | PUT | `/api/memorias/{id}/estado-defensa` | HU-07 | En desarrollo |
 
+Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITACION (puerto 8080), mientras que S-04 es gestionado por API_VALIDACIONES (puerto 8081), tal como se detalla en sus fichas y en el diagrama de secuencia.
+
 ## 2. Fichas Técnicas de Servicios
 
 ### S-01: Subir versión de avance de memoria
