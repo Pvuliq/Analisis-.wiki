@@ -47,7 +47,7 @@
 * Método y ruta: `GET /api/revisiones/pendientes`
 * Propósito: Permitir al profesor guía consultar y visualizar de forma centralizada todos los avances de memoria que sus estudiantes han entregado y que se encuentran en estado "Esperando revisión", facilitando el acceso rápido a los documentos y fechas límite.
 * Roles autorizados: Profesor Guía.
-* Estado: En desarollo.
+* Estado: En desarrollo.
 
 #### Entrada
 * `profesorId` (entero, obligatorio): Identificador único del profesor que consulta sus pendientes.
@@ -75,20 +75,19 @@
 
 
 ### S-03: Registrar revisión y retroalimentacion
-* HU que soporta: HU-01 (Entregar nueva versiójn de avance del documento).
+* HU que soporta: HU-02 (Revisión de avance y retroalimentación).
 * Método y ruta: POST /api/revisiones
 * Propósito: Guardar comentarios y revisiones realizados por el profesor guía al avance.
 * Roles autorizados: Profesor Guía.
-* Estado: En desarrollo
+* Estado: En desarrollo.
 
 #### Entrada
 * `avanceId` (entero, obligatorio): Identificador del avance a revisar.
-* `profesorId` (entero, obligatorio): Identifdicador del profesor que emite la revisión.
+* `profesorId` (entero, obligatorio): Identificador del profesor que emite la revisión.
 * `observaciones` (texto, obligatorio):  Comentarios y correcciones para el memorista.
 
 #### Salida (201 Created)
 ```json
-[
   {
     "id": 201,
     "avanceId": 103,
@@ -96,25 +95,24 @@
     "observaciones": "Las correcciones del capítulo 2 están bien. Corregir el formato del diagrama en la sección 3.",
     "fechaRegistro": "2026-10-26"
   }
-]
 ```
 
 #### Códigos de respuesta
-* `201 Created` La revisión quedo registrada exitosamente.
-* `400 Bad Request` Falta un campo obligatorio o el formato es inválido.
-* `401 Unauthorized` No hay sesión iniciada.
-* `403 Forbidden` El usuario no tiene rol de profesor guía para revisar el avance.
-* `404 Not Found` El avance (avanceId) no existe en el sistema.
+* `201 Created`: La revisión quedo registrada exitosamente.
+* `400 Bad Request`: Falta un campo obligatorio o el formato es inválido.
+* `401 Unauthorized`: No hay sesión iniciada.
+* `403 Forbidden`: El usuario no tiene rol de profesor guía para revisar el avance.
+* `404 Not Found`: El avance (avanceId) no existe en el sistema.
 
 ### S-04: Actualizar estado de habilitación para defensa
 
 - HU que soporta: HU-07 (Validación de checklist y emisión de visto bueno para defensa).
-- Método y ruta: `PUT /api/memorias/{id}/estado-defensa`
+- Método y ruta: PUT /api/memorias/{id}/estado-defensa
 - Propósito: Modificar y actualizar el estado de habilitación a defensa de un proyecto de memoria específico en el sistema, cambiando su condición de "No apto para defensa" a "Apto para defensa" tras verificar que cumple con todas las revisiones e hitos reglamentarios requeridos.
 - Roles autorizados: Profesor Guía.
 - Estado: En desarrollo.
 
-#### Parámetros de Entrada
+#### Entrada
 * **Parámetros de ruta (Path Parameters):**
   * `id` (entero, obligatorio): Identificador numérico único de la memoria cuyo estado se actualiza.
 * **Cuerpo de la petición (application/json):**
@@ -124,7 +122,7 @@
   * `requisitosCompletados` (booleano, obligatorio): Declaración de cumplimiento de hitos y requisitos académicos.
   * `confirmacionVistoBueno` (booleano, obligatorio): Aprobación formal explícita para habilitar el paso a la comisión examinadora.
 
-#### Salida Exitosa (HTTP 200 OK)
+#### Salida (HTTP 200 OK)
 ```json
 {
   "memoriaId": 80,
