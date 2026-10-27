@@ -76,7 +76,7 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 * `403 Forbidden`: El usuario sí inició sesión, pero no tiene permisos de docente (por ejemplo, si un estudiante intenta entrar directamente a la URL para ver las revisiones asignadas a un profesor).
 
 
-### S-03: Registrar revisión y retroalimentacion
+### S-03: Registrar revisión y retroalimentación
 * HU que soporta: HU-02 (Revisión de avance y retroalimentación).
 * Método y ruta: POST /api/revisiones
 * Propósito: Guardar comentarios y revisiones realizados por el profesor guía al avance.
@@ -100,7 +100,7 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 ```
 
 #### Códigos de respuesta
-* `201 Created`: La revisión quedo registrada exitosamente.
+* `201 Created`: La revisión quedó registrada exitosamente.
 * `400 Bad Request`: Falta un campo obligatorio o el formato es inválido.
 * `401 Unauthorized`: No hay sesión iniciada.
 * `403 Forbidden`: El usuario no tiene rol de profesor guía para revisar el avance.
@@ -115,9 +115,9 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 - Estado: En desarrollo.
 
 #### Entrada
-* **Parámetros de ruta (Path Parameters):**
+* Parámetros de ruta (Path Parameters):
   * `id` (entero, obligatorio): Identificador numérico único de la memoria cuyo estado se actualiza.
-* **Cuerpo de la petición (application/json):**
+* Cuerpo de la petición (application/json):
   * `profesorId` (entero, obligatorio): Identificador del docente evaluador responsable de la autorización.
   * `estadoDefensa` (texto, obligatorio): Nuevo estado asignado a la memoria (`"Apto para defensa"`).
   * `versionFinalAprobada` (booleano, obligatorio): Confirmación de que el informe final incorpora todas las correcciones solicitadas.
