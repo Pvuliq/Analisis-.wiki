@@ -156,5 +156,7 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 
 **HU-07**
 
-<img width="702" height="312" alt="Diagrama HU-07" src="https://github.com/user-attachments/assets/9d3ba4a0-da85-4b58-aa76-17c131810c2a" />
+<img width="702" height="312" alt="Diagrama HU-07" src="https://github.com/user-attachments/assets/898206a0-775b-4776-a38f-fa44d1a118bb" />
+
+
 
