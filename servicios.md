@@ -148,7 +148,7 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 ## 3. Diagramas de Secuencia
 **HU-01**
 
-<img width="702" height="312" alt="Diagrama sin título" src="https://github.com/user-attachments/assets/c8ad485c-da43-40cf-985d-8f8d52b52c93" />
+<img width="702" height="312" alt="Diagrama HU-01" src="https://github.com/user-attachments/assets/b756d934-4e2a-432c-80d3-de148da35122" />
 
 **HU-02**
 
@@ -156,4 +156,5 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 
 **HU-07**
 
-<img width="1011" height="567" alt="Diagrama de secuencia HU-07 drawio" src="https://github.com/user-attachments/assets/807a18e1-dc47-4d3c-9770-86ee455da972" />
+<img width="702" height="312" alt="Diagrama HU-07" src="https://github.com/user-attachments/assets/9d3ba4a0-da85-4b58-aa76-17c131810c2a" />
+
