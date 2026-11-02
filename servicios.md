@@ -2,12 +2,13 @@
 
 | ID | Servicio | Método | Ruta | HU(s) | Estado |
 | :---: | :--- | :---: | :--- | :---: | :---: |
-| **S-01** | Subir versión de avance de memoria | POST | `/api/avances` | HU-01 | En desarrollo |
-| **S-02** | Consultar entregas pendientes de revisión | GET | `/api/revisiones/pendientes` | HU-02 | En desarrollo |
+| **S-01** | Subir versión de avance de memoria | POST | `/api/avances` | HU-01 | Implementado |
+| **S-02** | Consultar historial de entregas de avance | GET | `/api/avances` | HU-01 / HU-02 | En desarrollo |
 | **S-03** | Registrar revisión y retroalimentación | POST | `/api/revisiones` | HU-02 | En desarrollo |
-| **S-04** | Validar requisitos y emitir visto bueno para defensa | PUT | `/api/memorias/{id}/estado-defensa` | HU-07 | En desarrollo |
+| **S-04** | Validar requisitos y emitir visto bueno para defensa | POST | `/api/defensas/{estudianteId}/autorizacion` | HU-07 | En desarrollo |
+| **S-05** | Consultar observaciones y retroalimentación | GET | `/api/revisiones` | HU-03 | En desarrollo |
 
-Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITACION (puerto 8080), mientras que S-04 es gestionado por API_VALIDACIONES (puerto 8081), tal como se detalla en sus fichas y en el diagrama de secuencia.
+Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localhost:8080)
 
 ## 2. Fichas Técnicas de Servicios
 
@@ -15,146 +16,179 @@ Nota de arquitectura: Los servicios S-01, S-02 y S-03 corresponden a API_TRAMITA
 
 * HU que soporta: HU-01 (Carga de informe de avance).
 * Método y ruta: `POST /api/avances`
-* Propósito: Registrar formalmente una nueva entrega de memoria en el sistema, persistiendo los metadatos y el archivo adjunto en la base de datos `BD02_TRAMITACION`, actualizando el estado del proceso a "Esperando revisión" para habilitar su posterior evaluación por parte del profesor guía.
+* Propósito: Registrar formalmente una nueva entrega de memoria en el sistema, persistiendo los metadatos y el archivo adjunto en la base de datos BD02_TRAMITACION, actualizando el estado del proceso a "Esperando revisión" para habilitar su posterior evaluación por parte del profesor guía.
 * Roles autorizados: Prememorista / memorista.
-* Estado: En desarrollo.
+* Estado: Implementado.
 
 #### Entrada
-* `estudianteId` (entero, obligatorio): Identificador numérico del estudiante que realiza la entrega.
-* `archivoPdf` (binario/archivo, obligatorio): Documento formal de la memoria o avance en formato PDF.
+* estudianteId (entero, obligatorio): Identificador numérico del estudiante.
+* archivoPdf (binario/archivo, obligatorio): Documento formal de la memoria o avance en formato PDF.
 
 #### Salida (HTTP 201 Created)
+
 ```json
 {
-  "avanceId": 101,
+  "avanceId": 1,
   "estudianteId": 202173001,
   "nombreArchivo": "avance_memoria_v1.pdf",
   "tamanoBytes": 1542000,
   "fechaEntrega": "2026-10-26T18:30:00Z",
   "estado": "Esperando revisión",
+  "esVersionFinal": false,
   "mensaje": "Avance registrado exitosamente."
 }
 ```
 
 #### Códigos de Respuesta
+
 * `201 Created`: La entrega del avance fue recibida y almacenada satisfactoriamente en el sistema.
 * `400 Bad Request`: Faltan campos obligatorios en el formulario o el archivo cargado no corresponde a un formato PDF válido.
-* `401 Unauthorized`: El usuario no ha iniciado sesión o la sesión ha caducado.
 * `403 Forbidden`: El usuario autenticado no posee el rol de memorista asignado a la memoria que intenta actualizar.
-* `413 Payload Too Large`: El documento PDF excede el tamaño máximo permitido por el servidor.
+* `500 Internal Server Error`: No se pudo registrar el avance.
+
 
 ### S-02: Consultar entregas pendientes de revisión
 
 * HU que soporta: HU-02 (Revisión de avance y retroalimentación).
-* Método y ruta: `GET /api/revisiones/pendientes`
+* Método y ruta: `GET /api/avances`
 * Propósito: Permitir al profesor guía consultar y visualizar de forma centralizada todos los avances de memoria que sus estudiantes han entregado y que se encuentran en estado "Esperando revisión", facilitando el acceso rápido a los documentos y fechas límite.
 * Roles autorizados: Profesor Guía.
 * Estado: En desarrollo.
 
 #### Entrada
-* `profesorId` (entero, obligatorio): Identificador único del profesor que consulta sus pendientes.
-* `limite` (entero, opcional): Número máximo de entregas a retornar.
+
+* estudianteId (entero, obligatorio): Identificador único del memorista cuyas entregas se consulta.
 
 #### Salida (HTTP 200 OK)
+
 ```json
 [
   {
     "avanceId": 101,
-    "estudianteNombre": "Javiera Pérez",
-    "tituloMemoria": "Portal Web de Gestión de Memorias",
-    "version": 1,
+    "estudianteId": 202173001,
+    "nombreArchivo": "avance_memoria_v1.pdf",
+    "tamanoBytes": 1542000,
     "fechaEntrega": "2026-10-26T18:30:00Z",
-    "archivoUrl": "/archivos/avances/avance_memoria_v1.pdf",
-    "estado": "Esperando revisión"
+    "estado": "Esperando revisión",
+    "esVersionFinal": false
   }
 ]
 ```
-#### Códigos de Respuesta
-* `200 OK`: La consulta se realizó con éxito. El backend devuelve la lista en formato JSON con todas las entregas que están en estado "Esperando revisión". (Si el profesor no tiene ninguna memoria pendiente de revisar, devuelve una lista vacía `[]`, lo cual también cuenta como un `200 OK` exitoso).
-* `400 Bad Request`: La solicitud viene mal formulada desde el frontend; por ejemplo, si no se envió el parámetro `profesorId` en la URL o si se mandó una letra en vez de un número (ejemplo: `/api/revisiones/pendientes?profesorId=abc`).
-* `401 Unauthorized`: El usuario no ha iniciado sesión en el sistema o su sesión caducó, por lo que la API no puede verificar quién está haciendo la consulta.
-* `403 Forbidden`: El usuario sí inició sesión, pero no tiene permisos de docente (por ejemplo, si un estudiante intenta entrar directamente a la URL para ver las revisiones asignadas a un profesor).
 
+#### Códigos de Respuesta
+
+* `200 OK`: La consulta se realizó con éxito. Si el memorista no tiene entregas, devuelve una lista vacía `[]`, lo cual también cuenta como un exito.
+* `400 Bad Request`: Falta el parámetro estudianteId o no corresponde a un entero positivo.
+* `500 Internal Server Error`: No se pudieron consultar los avances.
 
 ### S-03: Registrar revisión y retroalimentación
+
 * HU que soporta: HU-02 (Revisión de avance y retroalimentación).
-* Método y ruta: POST /api/revisiones
+* Método y ruta: `POST /api/revisiones`
 * Propósito: Guardar comentarios y revisiones realizados por el profesor guía al avance.
 * Roles autorizados: Profesor Guía.
 * Estado: En desarrollo.
 
 #### Entrada
-* `avanceId` (entero, obligatorio): Identificador del avance a revisar.
-* `profesorId` (entero, obligatorio): Identificador del profesor que emite la revisión.
-* `observaciones` (texto, obligatorio):  Comentarios y correcciones para el memorista.
+
+* avanceId (entero, obligatorio): Identificador del avance a revisar.
+* observaciones (texto, obligatorio):  Comentarios y correcciones para el memorista.
+* resultado (texto, obligatorio): Decisión del profesor guía, "Avance suficiente" o "Necesita correcciones".
 
 #### Salida (201 Created)
+
 ```json
-  {
-    "id": 201,
-    "avanceId": 103,
-    "profesorId": 12,
-    "observaciones": "Las correcciones del capítulo 2 están bien. Corregir el formato del diagrama en la sección 3.",
-    "fechaRegistro": "2026-10-26"
-  }
+{
+  "id": 201,
+  "message": "Revisión guardada",
+  "avanceId": 1,
+  "resultado": "Avance suficiente"
+}
 ```
 
 #### Códigos de respuesta
+
 * `201 Created`: La revisión quedó registrada exitosamente.
 * `400 Bad Request`: Falta un campo obligatorio o el formato es inválido.
-* `401 Unauthorized`: No hay sesión iniciada.
-* `403 Forbidden`: El usuario no tiene rol de profesor guía para revisar el avance.
 * `404 Not Found`: El avance (avanceId) no existe en el sistema.
+* `500 Internal Server Error`: No se pudo guardar la revisión.
 
 ### S-04: Actualizar estado de habilitación para defensa
 
-- HU que soporta: HU-07 (Validación de checklist y emisión de visto bueno para defensa).
-- Método y ruta: PUT /api/memorias/{id}/estado-defensa
-- Propósito: Modificar y actualizar el estado de habilitación a defensa de un proyecto de memoria específico en el sistema, cambiando su condición de "No apto para defensa" a "Apto para defensa" tras verificar que cumple con todas las revisiones e hitos reglamentarios requeridos.
-- Roles autorizados: Profesor Guía.
-- Estado: En desarrollo.
+* HU que soporta: HU-07 (Validación de checklist y emisión de visto bueno para defensa).
+* Método y ruta: `Post /api/defensas/{estudianteId}/autorizacion`
+* Propósito: Modificar y actualizar el estado de habilitación a defensa de una memoria en el sistema, cambiando su condición de "No apto para defensa" a "Apto para defensa" tras verificar que cumple con todas las revisiones e hitos reglamentarios requeridos.
+* Roles autorizados: Profesor Guía.
+* Estado: En desarrollo.
 
 #### Entrada
-* Parámetros de ruta (Path Parameters):
-  * `id` (entero, obligatorio): Identificador numérico único de la memoria cuyo estado se actualiza.
-* Cuerpo de la petición (application/json):
-  * `profesorId` (entero, obligatorio): Identificador del docente evaluador responsable de la autorización.
-  * `estadoDefensa` (texto, obligatorio): Nuevo estado asignado a la memoria (`"Apto para defensa"`).
-  * `versionFinalAprobada` (booleano, obligatorio): Confirmación de que el informe final incorpora todas las correcciones solicitadas.
-  * `requisitosCompletados` (booleano, obligatorio): Declaración de cumplimiento de hitos y requisitos académicos.
-  * `confirmacionVistoBueno` (booleano, obligatorio): Aprobación formal explícita para habilitar el paso a la comisión examinadora.
 
-#### Salida (HTTP 200 OK)
+* estudianteId (entero, obligatorio): Identificador numérico único del memorista.
+
+#### Salida
+
 ```json
 {
-  "memoriaId": 80,
-  "estadoDefensa": "Apto para defensa",
-  "actualizadoPor": 501,
-  "vistoBuenoEmitido": true,
-  "fechaActualizacion": "2026-10-26T19:20:00Z",
-  "mensaje": "Estado de habilitación para defensa actualizado exitosamente a 'Apto para defensa'."
+  "estudianteId": 1,
+  "estado": "Apto para defensa",
+  "versionFinalRegistrada": true,
+  "revisionFinalAprobada": true,
+  "autorizacionEmitida": true,
+  "notificacionesRegistradas": 1,
+  "fechaAutorizacion": "2026-10-26T19:20:00Z"
 }
 ```
 
 #### Códigos de Respuesta
-- `200 OK`: La actualización se procesó exitosamente y la memoria quedó en estado "Apto para defensa".
-- `400 Bad Request`: Faltan campos obligatorios en el cuerpo JSON o el identificador en la ruta no corresponde a un valor numérico válido.
-- `401 Unauthorized`: El usuario no ha iniciado sesión o el token de acceso expiró.
-- `403 Forbidden`: El usuario autenticado no posee permisos de profesor guía sobre el proyecto de memoria indicado.
-- `404 Not Found`: No se encontró ningún registro de memoria con el identificador proporcionado en la ruta.
-- `422 Unprocessable Entity`: La solicitud no puede procesarse porque existen revisiones pendientes de resolver o el checklist no cumple las condiciones académicas mínimas para otorgar el visto bueno.
+* `201 Created`: El visto bueno quedó registrado.
+* `200 OK`: El visto bueno ya había sido emitido.
+* `400 Bad Request`: Faltan campos obligatorios en el cuerpo JSON o el identificador en la ruta no corresponde a un valor numérico válido.
+* `500 Internal Server Error`: No se pudo registrar la autorización de defensa.
+
+
+### S-05: Consultar observaciones y retroalimentación
+ 
+* HU que soporta: HU-02 (Revisión de avance y retroalimentación)
+* Método y ruta: `GET /api/revisiones`
+* Propósito: Permitir al memorista consultar las observaciones, correcciones que el profesor guía registró sobre sus avances.
+* Roles autorizados: Prememorista / memorista.
+* Estado: En desarrollo.
+
+#### Entrada
+
+* No recibe parámetros.
+
+#### Salida
+
+```json
+[
+  {
+    "id": 1,
+    "avanceId": 1,
+    "documento": "avance_memoria_v1.pdf",
+    "profesor_id": 1,
+    "observaciones": "Corregir parte 2.",
+    "resultado": "Necesita correcciones",
+    "fecha_revision": "2026-10-26T19:00:00Z"
+  }
+]
+```
+
+#### Códigos de Respuesta
+
+* `200 OK`: La consulta se realizó con éxito. Si aún no hay revisiones registradas, devuelve una lista vacía [].
+* `500 Internal Server Error`: No se pudieron consultar las revisiones.
 
 
 ## 3. Diagramas de Secuencia
 **HU-01**
 
-<img width="702" height="312" alt="Diagrama HU-01" src="https://github.com/user-attachments/assets/b756d934-4e2a-432c-80d3-de148da35122" />
+![Diagrama_HU-01](uploads/57530beadbd49b1a1e936cf3cb505200/Diagrama_HU-01.jpg)
 
 **HU-02**
 
-<img width="1042" height="567" alt="Diagrama de secuencia HU-02 drawio" src="https://github.com/user-attachments/assets/b2eebb27-45cb-4baf-9af2-153aa85c6b8a" />
+![Diagrama_HU-2.drawio](uploads/c99b1194982b5f8c8ca8f73cf772a3d4/Diagrama_HU-2.drawio.png)
 
 **HU-07**
 
-
-
+![Diagrama_HU-07.drawio](uploads/f99b3de3f09dc37507177dc30d902512/Diagrama_HU-07.drawio.png)
