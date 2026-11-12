@@ -1,7 +1,5 @@
 ## 1. Tabla Resumen de Servicios
 
-## 1. Tabla Resumen de Servicios
-
 | ID | Servicio | Método | Ruta | HU(s) | Estado |
 | :---: | :--- | :---: | :--- | :---: | :---: |
 | **S-01** | Subir versión de avance de memoria | POST | `/api/avances` | HU-01 | Implementado |
@@ -31,8 +29,8 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 - estudianteId (texto, obligatorio): ROL universitario o RUT del estudiante (ej. `202473021-5`).
 - archivoPdf (archivo PDF, obligatorio): Documento de avance a entregar.
-- profesorGuiaId (texto, opcional): ROL universitario o RUT del profesor guía asignado.
-- esVersionFinal (booleano, opcional): Indica si corresponde a la versión final de la memoria (`true` o `false`).
+- profesorGuiaId (texto, opcional): ROL del profesor guía asignado.
+- esVersionFinal (booleano, obligatorio): Indica si corresponde a la versión final de la memoria (`true` o `false`).
 
 #### Salida
 
@@ -59,7 +57,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 - HU que soporta: HU-01 y HU-02 (Consulta de entregas del memorista).
 - Método y ruta: `GET /api/avances`
-- Propósito: Listar todas las versiones de avance entregadas por un memorista, ordenadas desde la más reciente, con su estado actual.
+- Propósito: Listar todas las versiones de avance entregadas por un memorista, con su estado actual.
 - Roles autorizados: Prememorista / Memorista, Profesor Guía.
 - Estado: Implementado.
 
@@ -192,7 +190,34 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 ### S-06: Consultar estado y requisitos de autorización de defensa
 
+- HU que soporta: HU-07 (Entregar visto bueno formal para la defensa).
+- Método y ruta: `GET /api/defensas/{estudianteId}`
 - Propósito: Consultar el estado actual del proceso de defensa de un memorista y comprobar si cumple con los requisitos previos (versión final subida, revisión aprobada y visto bueno emitido).
+- Roles autorizados: Profesor Guía.
+- Estado: Implementado.
+
+#### Entrada
+
+- estudianteId (texto, obligatorio): ROL universitario o RUT del memorista (ej. `202473021-5`).
+
+#### Salida
+
+```json
+{
+  "estudianteId": "202473021-5",
+  "estado": "En revisión final",
+  "versionFinalRegistrada": true,
+  "revisionFinalAprobada": false,
+  "autorizacionEmitida": false,
+  "notificacionesRegistradas": 0,
+  "fechaAutorizacion": null
+}
+```
+
+#### Códigos de Respuesta
+
+- `200 OK`: Estado y requisitos consultados correctamente.
+- `500 Internal Server Error`: Error interno al consultar el estado de defensa.
 
 ### S-07: Registrar propuesta inicial de tema de memoria
 
