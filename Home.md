@@ -19,6 +19,9 @@
 ## Hito 4 - Servicios
 11. [Servicios](servicios)
 
+## Hito 5 - Entrega final
+12. [Cierre del proyecto](Cierre-del-proyecto)
+
 ## Observaciones y cambios
 
-12. [Registro de observaciones](registro-de-observaciones)
+13. [Registro de observaciones](registro-de-observaciones)
