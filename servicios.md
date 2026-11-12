@@ -30,7 +30,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 #### Entrada
 
 - estudianteId (texto, obligatorio): ROL universitario o RUT del estudiante (ej. `202473021-5`).
-- archivoPdf (archivo PDF, obligatorio, máx. 10 MB): Documento de avance a entregar.
+- archivoPdf (archivo PDF, obligatorio): Documento de avance a entregar.
 - profesorGuiaId (texto, opcional): ROL universitario o RUT del profesor guía asignado.
 - esVersionFinal (booleano, opcional): Indica si corresponde a la versión final de la memoria (`true` o `false`).
 
