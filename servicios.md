@@ -27,7 +27,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 #### Entrada
 
-- estudianteId (texto, obligatorio): ROL universitario o RUT del estudiante (ej. `202473021-5`).
+- estudianteId (texto, obligatorio): ROL del memorista.
 - archivoPdf (archivo PDF, obligatorio): Documento de avance a entregar.
 - profesorGuiaId (texto, opcional): ROL del profesor guía asignado.
 - esVersionFinal (booleano, obligatorio): Indica si corresponde a la versión final de la memoria (`true` o `false`).
@@ -198,7 +198,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 #### Entrada
 
-- estudianteId (texto, obligatorio): ROL universitario o RUT del memorista (ej. `202473021-5`).
+- estudianteId (texto, obligatorio): ROL del memorista.
 
 #### Salida
 
