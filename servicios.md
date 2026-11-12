@@ -29,7 +29,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 - estudianteId (texto, obligatorio): ROL del memorista.
 - archivoPdf (archivo PDF, obligatorio): Documento de avance a entregar.
-- profesorGuiaId (texto, opcional): ROL del profesor guía asignado.
+- profesorGuiaId (texto, opcional): ROL del profesor guía.
 - esVersionFinal (booleano, obligatorio): Indica si corresponde a la versión final de la memoria (`true` o `false`).
 
 #### Salida
@@ -99,7 +99,7 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 #### Entrada
 
 - avanceId (entero, obligatorio): Identificador del avance que se está revisando.
-- observaciones (texto, obligatorio): Comentarios y correcciones para el memorista.
+- observaciones (texto, obligatorio): Comentarios o correcciones para el memorista.
 - resultado (texto, obligatorio): Decisión de la revisión ("Avance suficiente" o "Necesita correcciones").
 
 #### Salida
@@ -150,7 +150,6 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 - `201 Created`: Visto bueno emitido y notificaciones registradas.
 - `200 OK`: El visto bueno ya había sido emitido previamente.
 - `400 Bad Request`: El formato de `estudianteId` es inválido.
-- `409 Conflict`: Falta la versión final del documento o aún no tiene revisión aprobada. ('revisar')
 - `500 Internal Server Error`: Error interno al registrar la autorización.
 
 ### S-05: Consultar entregas pendientes de revisión
