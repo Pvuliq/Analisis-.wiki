@@ -220,13 +220,71 @@ Nota de arquitectura: Los cinco servicios corresponden a API_TRAMITACION (localh
 
 ### S-07: Registrar propuesta inicial de tema de memoria
 
-- Propósito: Almacenar los antecedentes iniciales del tema de memoria enviados por el estudiante y dejar la propuesta en estado "Pendiente de validación" para el profesor guía.
+- HU que soporta: HU-09 (Registrar propuesta inicial de tema de memoria).
+- Método y ruta: `POST /api/propuestas`
+- Propósito: Registrar los antecedentes iniciales de la memoria del estudiante y dejar la propuesta en estado "Pendiente de validación".
+- Roles autorizados: Prememorista / Memorista.
+- Estado: Implementado.
+
+#### Entrada
+
+- estudianteId (texto, obligatorio): ROL del memorista.
+- tituloProvisional (texto, obligatorio): Título provisional de la memoria (máx. 100 caracteres).
+- profesorGuiaId (texto, obligatorio): ROL del profesor guía seleccionado.
+- correoInstitucional (texto, obligatorio): Correo `@usm.cl` del memorista.
+- telefonoContacto (texto, obligatorio): Teléfono de contacto.
+- origenMemoria (texto, obligatorio): Origen del tema seleccionado.
+- descripcionProblema (texto, obligatorio): Descripción del problema (máx. 1000 caracteres).
+- alcanceObjetivos (texto, obligatorio): Alcance y objetivos (máx. 1000 caracteres).
+- compromisoEtico (booleano, obligatorio): Aceptación del compromiso ético.
+
+#### Salida
+
+```json
+{
+  "propuestaId": 1,
+  "estudianteId": "202473021-5",
+  "tituloProvisional": "Sistema de gestión de memorias",
+  "estado": "Pendiente de validación",
+  "mensaje": "Propuesta registrada exitosamente."
+}
+```
+
+#### Códigos de Respuesta
+
+- `201 Created`: Propuesta registrada correctamente.
+- `400 Bad Request`: Faltan campos obligatorios, formato inválido o límite de caracteres excedido.
+- `500 Internal Server Error`: Error interno al registrar la propuesta.
 
 ### S-08: Consultar propuesta inicial registrada del estudiante
 
-- Propósito: Verificar si el estudiante ya cuenta con una propuesta inicial en estado "Pendiente de validación" o "Aprobada" para mostrarle su seguimiento y ocultar el formulario de postulación.
+- HU que soporta: HU-09 (Registrar propuesta inicial de tema de memoria).
+- Método y ruta: `GET /api/propuestas/{estudianteId}`
+- Propósito: Verificar si el estudiante ya tiene una propuesta registrada para ocultar el formulario.
+- Roles autorizados: Prememorista / Memorista, Profesor Guía.
+- Estado: Implementado.
+
+#### Entrada
+
+- estudianteId (texto, obligatorio): ROL del memorista.
+
+#### Salida
+
+```json
+{
+  "existe": true,
+  "estado": "Pendiente de validación"
+}
+```
+
+#### Códigos de Respuesta
+
+- `200 OK`: Consulta realizada con éxito (si no tiene propuesta.
+- `400 Bad Request`: El formato de `estudianteId` es inválido.
+- `500 Internal Server Error`: Error interno al consultar la propuesta.
 
 ## 3. Diagramas de Secuencia
+
 **HU-01**
 
 ![Diagrama_HU-01](uploads/57530beadbd49b1a1e936cf3cb505200/Diagrama_HU-01.jpg)
